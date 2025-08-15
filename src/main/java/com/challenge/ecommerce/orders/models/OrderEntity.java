@@ -7,6 +7,7 @@ import com.challenge.ecommerce.utils.enums.OrderStatus;
 import com.challenge.ecommerce.utils.enums.PaymentMethod;
 import com.challenge.ecommerce.utils.enums.PaymentStatus;
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
@@ -32,9 +33,6 @@ public class OrderEntity extends BaseEntity {
     OrderStatus status;
 
     @Column(nullable = false)
-    BigDecimal total_price;
-
-    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     PaymentMethod payment_method;
 
@@ -47,12 +45,11 @@ public class OrderEntity extends BaseEntity {
     @JsonBackReference
     UserEntity user;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(nullable = false)
-    @JsonBackReference
+
     DeliveryAddressEntity deliveryAddress;
 
-    @OneToMany(mappedBy = "order" ,fetch = FetchType.LAZY)
-    @JsonManagedReference
+    @OneToMany(mappedBy = "order", fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
     Set<OrderItemEntity> orderItems = new HashSet<>();
 }

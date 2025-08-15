@@ -33,16 +33,15 @@ public class VariantEntity extends BaseEntity {
     @Column(nullable = false)
     BigDecimal price;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(nullable = false)
-    @JsonBackReference
     ProductEntity product;
 
-    @OneToMany(mappedBy = "variant" ,fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "variant", fetch = FetchType.LAZY)
     @JsonManagedReference
     Set<VariantValueEntity> variantValues = new HashSet<>();
 
-    @OneToMany(mappedBy = "variant" ,fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "variant", fetch = FetchType.LAZY)
     @JsonManagedReference
     Set<OrderItemEntity> orderItems = new HashSet<>();
 }
